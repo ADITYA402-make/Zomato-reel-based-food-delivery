@@ -5,6 +5,7 @@ const router = express.Router();
 const app = express();
 app.use(express.json());
 
+ 
 //user auth API routes
 router.post("/register", authcontroller.registerUser);
 router.post("/login", authcontroller.loginUser);
