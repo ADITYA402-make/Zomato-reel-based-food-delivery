@@ -18,7 +18,7 @@ app.use("/api/auth", authRoutes);
 //yha humne "/api/auth" ko prefix ke roop me use kiya he , isko use karna koi compulsory nahi he 
 //but ye ek best practice he , isse humare routes organized rahenge aur easily identifiable rahenge.
 
-app.use("/api/foods", foodRoutes);
+app.use("/api/food", foodRoutes);
 app.get("/", (req, res) => {
   res.send("Hello World!");
 });
