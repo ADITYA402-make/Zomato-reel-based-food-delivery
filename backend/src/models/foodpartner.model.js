@@ -1,7 +1,19 @@
 const mongoose = require("mongoose");
 
 const foodpartnerSchema = new mongoose.Schema({
-  name: {
+  storename: {
+    type: String,
+    required: true,
+  },
+  contactName : {
+    type: String,
+    required: true,
+  },
+  phone : {
+    type: String,
+    required: true,
+  },
+  address : {
     type: String,
     required: true,
   },

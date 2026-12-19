@@ -1,0 +1,29 @@
+$kind: http-request
+name: ""
+url: http://localhost:3000/api/food
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: video
+      src:
+        - postman-cloud:///1f1f4d60-8118-42a0-8a7b-b1608c4ab719
+      description: ""
+      disabled: false
+    - type: text
+      key: name
+      value: laddu
+      description: ""
+      disabled: false
+    - type: text
+      key: price
+      value: "150"
+      description: ""
+      disabled: false
+    - type: text
+      key: description\
+      value: street food
+      description: ""
+      disabled: false
+order: 1000

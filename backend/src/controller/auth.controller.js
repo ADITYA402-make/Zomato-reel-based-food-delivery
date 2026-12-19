@@ -22,13 +22,13 @@ async function registerUser(req, res) {
   }
 
   const hashedpassword = await bcrypt.hash(password, 10);
-  const user = usermodel.create({
+  const user = await usermodel.create({
     name,
     email,
     password: hashedpassword,
   });
 
-  const token = jwt.sign({ id: user._id }, Process.env.JWT_SECRET);
+  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
 
   res.cookie("token", token);
   //above we have stored the token with the name "token" in the cookie of the
@@ -64,7 +64,7 @@ async function loginUser(req, res) {
     return res.status(400).json({ message: "invalid email or password" });
   }
 
-  const token = jwt.sign({ id: user._id }, Process.env.JWT_SECRET);
+  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
   
   res.cookie("token", token);
 
@@ -93,7 +93,7 @@ async function logoutUser(req, res) {
 
 //food partner authentication controller functions
 async function registerFoodPartner(req, res) {
-  const { name, email, password } = req.body;
+  const { name, email, password, contactName, phone, address } = req.body;
 
   const isaccountalreadyexist = await foodpartnermodel.findOne({ email });
 
@@ -106,9 +106,12 @@ async function registerFoodPartner(req, res) {
   const hashedpassword = await bcrypt.hash(password, 10);
 
   const foodpartner = await foodpartnermodel.create({
-    name,
+    storename,
     email,
     password: hashedpassword,
+    contactName,
+    phone,
+    address,
   });
 
   const token = jwt.sign({ id: foodpartner._id }, process.env.JWT_SECRET);
@@ -119,8 +122,12 @@ async function registerFoodPartner(req, res) {
     message: "Food Partner registered successfully",
     foodpartner: {
       foodpartner_id: foodpartner._id,
-      name: foodpartner.name,
+      storename: foodpartner.storename,
+
       email: foodpartner.email,
+      phone: foodpartner.phone,
+      contactName: foodpartner.contactName,
+      address: foodpartner.address,
     },
     token,
   });
@@ -151,6 +158,9 @@ async function loginFoodPartner(req, res) {
       foodpartner_id: foodpartner._id,
       name: foodpartner.name,
       email: foodpartner.email,
+      phone: foodpartner.phone,
+      contactName: foodpartner.contactName,
+      address: foodpartner.address,
     },
     token,
   });
